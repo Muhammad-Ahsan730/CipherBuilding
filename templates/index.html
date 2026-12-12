@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#091117" />
+    <title>Cipher Building | Encrypt Decrypt</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/styles.css') }}"
+    />
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Cipher Building home">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>Cipher<span class="brand-light">Building</span></span>
+      </a>
+      <span class="topbar-note"
+        ><span class="status-dot"></span>Server-side Processing</span
+      >
+    </header>
+
+    <main class="page-shell">
+      <div class="content-grid">
+      <section class="intro">
+        <p class="eyebrow">
+          SECURITY LAB <span aria-hidden="true">//</span> CLASSICAL CRYPTOGRAPHY
+        </p>
+        <h1>Encrypt.<br /><span>Decrypt.</span><br />Explore.</h1>
+        <p class="intro-copy">
+          Choose a classic cipher, add its key, and see how a message
+          transforms.
+        </p>
+      </section>
+
+      <section class="workspace" aria-labelledby="workspace-title">
+        <div class="workspace-heading">
+          <div>
+            <p class="section-kicker">THE WORKBENCH</p>
+            <h2 id="workspace-title">Cipher Workbench</h2>
+          </div>
+        </div>
+
+        <form id="cipher-form">
+          <fieldset class="action-picker">
+            <legend>What would you like to do?</legend>
+            <label class="action-option">
+              <input type="radio" name="action" value="encrypt" checked />
+              <span class="action-card"
+                ><span class="action-icon" aria-hidden="true">↗</span
+                ><span
+                  ><strong>Encrypt</strong><small>Encrypt plaintext</small></span
+                ></span
+              >
+            </label>
+            <label class="action-option">
+              <input type="radio" name="action" value="decrypt" />
+              <span class="action-card"
+                ><span class="action-icon decrypt-icon" aria-hidden="true"
+                  >↙</span
+                ><span
+                  ><strong>Decrypt</strong><small>Decrypt ciphertext</small></span
+                ></span
+              >
+            </label>
+          </fieldset>
+
+          <div class="field">
+            <label for="algorithm">Choose your cipher</label>
+            <select id="algorithm" name="algorithm">
+              <option value="fractionated">Fractionated Morse Cipher</option>
+              <option value="running-key">Running Key Cipher</option>
+              <option value="nihilist">Nihilist Cipher</option>
+              <option value="bazeries">Bazeries Cipher</option>
+              <option value="homophonic">Homophonic Substitution Cipher</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="message" id="message-label">Enter your message</label>
+              <span id="character-count">0 characters</span>
+            </div>
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              placeholder="Type or paste your message here…"
+              required
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="key">Your cipher key</label>
+              <span id="key-state" class="key-state"></span>
+            </div>
+            <input
+              id="key"
+              name="key"
+              type="text"
+              autocomplete="off"
+              placeholder="Enter your cipher key"
+            />
+          </div>
+
+          <button class="submit-button" type="submit">
+            <span id="submit-label">Encrypt message</span
+            ><span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <section
+          id="result-panel"
+          class="result-panel"
+          aria-live="polite"
+          hidden
+        >
+          <div class="result-heading">
+            <div>
+              <p class="section-kicker" id="result-kicker">YOUR CIPHERTEXT</p>
+              <h3 id="result-title">Message encrypted</h3>
+            </div>
+            <button class="copy-button" id="copy-button" type="button">
+              Copy result
+            </button>
+          </div>
+          <pre id="result-text"></pre>
+        </section>
+        <p id="error-message" class="error-message" role="alert" hidden></p>
+      </section>
+      </div>
+
+      <footer class="site-footer">
+        <span class="footer-label">CLASSICAL CRYPTOGRAPHY LAB</span>
+        <p>Classical ciphers are not suitable for protecting sensitive data.</p>
+      </footer>
+    </main>
+  </body>
+</html>
