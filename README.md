@@ -10,11 +10,15 @@ For step-by-step Roman Urdu instructions and worked encrypt/decrypt examples, se
 
 ## Live demo (GitHub Pages)
 
-The site is deployed to GitHub Pages by the workflow in `.github/workflows/pages.yml` on every push to `main`:
+Live site: <https://muhammad-ahsan730.github.io/CipherBuilding/>
 
-<https://muhammad-ahsan730.github.io/CipherBuilding/>
+GitHub Pages only serves static files and cannot run Flask, so the ciphers run in the browser and the published site is the committed `docs/` folder. `scripts/build_pages.py` assembles it from `templates/index.html` and `static/` (rewriting Flask's `url_for` asset paths to relative ones). Whenever the page or assets change, refresh it and commit the result:
 
-GitHub Pages only serves static files and cannot run Flask, so `scripts/build_pages.py` assembles `_site/` from `templates/index.html` and `static/` (rewriting Flask's `url_for` asset paths to relative ones) and the workflow publishes that folder. One-time setup: in the repository's **Settings -> Pages**, set **Source** to **GitHub Actions**.
+```powershell
+py scripts/build_pages.py docs
+```
+
+One-time setup: in the repository's **Settings -> Pages**, set **Source** to **Deploy from a branch**, choose branch `main` and folder `/docs`, then **Save**. Every later push to `main` republishes the site.
 
 ## Project files
 
@@ -31,9 +35,9 @@ GitHub Pages only serves static files and cannot run Flask, so `scripts/build_pa
 ├── requirements.txt
 ├── scripts/
 │   └── build_pages.py
-├── .github/
-│   └── workflows/
-│       └── pages.yml
+├── docs/                  (built GitHub Pages site; do not edit by hand)
+│   ├── index.html
+│   └── static/
 ├── tests/
 │   ├── __init__.py
 │   ├── ciphers.test.js

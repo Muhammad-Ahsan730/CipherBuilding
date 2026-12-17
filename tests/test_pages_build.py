@@ -34,5 +34,24 @@ class PagesBuildTests(unittest.TestCase):
                 self.assertTrue((site / asset).is_file(), asset)
 
 
+    def test_committed_docs_site_is_up_to_date(self):
+        docs = ROOT / "docs"
+        with tempfile.TemporaryDirectory() as tmp:
+            site = build_pages.build(Path(tmp) / "_site")
+            built = sorted(
+                path.relative_to(site) for path in site.rglob("*") if path.is_file()
+            )
+            committed = sorted(
+                path.relative_to(docs) for path in docs.rglob("*") if path.is_file()
+            )
+            self.assertEqual(committed, built)
+            for relative in built:
+                self.assertEqual(
+                    (docs / relative).read_bytes(),
+                    (site / relative).read_bytes(),
+                    str(relative),
+                )
+
+
 if __name__ == "__main__":
     unittest.main()
