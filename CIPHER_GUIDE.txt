@@ -1,0 +1,66 @@
+Cipher Building - Roman Urdu Guide
+==================================
+
+Ye app paanch historical ciphers ko explore karne ke liye hai. Ye ciphers
+sirf seekhne ke liye hain, asal secrets ki hifazat ke liye nahi.
+
+Tareeqa:
+1. Encrypt ya Decrypt choose karein.
+2. Cipher select karein.
+3. Message likhein.
+4. Us cipher ki key likhein (neeche har cipher ki key aur example hai).
+5. Button dabayein, result neeche aa jayega. "Copy result" se copy kar sakte hain.
+
+1. Fractionated Morse Cipher
+----------------------------
+Key: 26 letters, har letter A-Z sirf aik dafa.
+Example key: QWERTYUIOPASDFGHJKLZXCVBNM
+Message sirf English letters aur spaces par ho sakta hai.
+Example:
+  Plaintext:  MEET AT DAWN
+  Ciphertext: GUB~1/YK~2/PZZJO~2
+Har word ke akhir mein ~0, ~1 ya ~2 padding ki maloomat hoti hai, aur
+words "/" se alag hote hain. Decrypt karte waqt ye suffix lazmi hai.
+
+2. Running Key Cipher
+---------------------
+Key: aik lamba passage jis mein message se kam English letters na hon.
+Key repeat nahi hoti.
+Example:
+  Plaintext:  Hello, world!
+  Key:        THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG
+  Ciphertext: Alpbi, eqbmu!
+Case, spaces aur punctuation mehfooz rehte hain.
+
+3. Nihilist Cipher
+------------------
+Key: do English words, darmiyan mein comma.
+Example key: ZEBRA,SECRET
+Message sirf English letters aur spaces par ho sakta hai. I aur J aik hi
+khane mein hote hain, is liye decrypt karne par J, I ban jata hai.
+Example:
+  Plaintext:  ATTACK AT DAWN
+  Ciphertext: 59 57 66 29 33 77 / 59 57 / 43 29 65 80
+
+4. Bazeries Cipher
+------------------
+Key: sirf digits 1-9 par mushtamil number, zero istemal na karein.
+Example key: 375
+Ye beginner-friendly variant hai: key ke digits alphabet ke groups ki
+length tay karte hain aur har group ulta kar diya jata hai.
+Example:
+  Plaintext:  Hello, world!
+  Ciphertext: Finnk, ukpnj!
+Case, spaces aur punctuation mehfooz rehte hain.
+
+5. Homophonic Substitution Cipher
+---------------------------------
+Key: numeric seed, 0 se 9999999999 tak.
+Example key: 42
+Aam letters ko zyada two-digit symbols milte hain. Encrypt karne par har
+dafa symbols ka intikhab mukhtalif ho sakta hai, lekin wohi seed istemal
+karne se decrypt hamesha asal message wapas dega.
+Example (decrypt):
+  Ciphertext: 59 48 60 60 24 / 31 24 00 60 55
+  Key:        42
+  Plaintext:  HELLO WORLD

@@ -1,12 +1,20 @@
 # Cipher Building
 
-A small, local Flask web app for exploring five historical ciphers. The browser sends the text and key to the Flask server, which calls the matching Python cipher module. No database or external service is needed.
+A small web app for exploring five historical ciphers. The ciphers run in the browser (`static/js/ciphers.js`, a port of the Python cipher modules with identical inputs, outputs, and error messages), so the same page works as a static GitHub Pages site and when served locally by Flask. No database or external service is needed, and your text and key never leave your device.
 
 > These historical ciphers are for learning and are not suitable for protecting real secrets.
 
 The cyber-themed interface is responsive for narrow mobile screens, tablets, laptops, and desktop displays.
 
 For step-by-step Roman Urdu instructions and worked encrypt/decrypt examples, see [CIPHER_GUIDE.txt](./CIPHER_GUIDE.txt).
+
+## Live demo (GitHub Pages)
+
+The site is deployed to GitHub Pages by the workflow in `.github/workflows/pages.yml` on every push to `main`:
+
+<https://muhammad-ahsan730.github.io/CipherBuilding/>
+
+GitHub Pages only serves static files and cannot run Flask, so `scripts/build_pages.py` assembles `_site/` from `templates/index.html` and `static/` (rewriting Flask's `url_for` asset paths to relative ones) and the workflow publishes that folder. One-time setup: in the repository's **Settings -> Pages**, set **Source** to **GitHub Actions**.
 
 ## Project files
 
@@ -21,8 +29,14 @@ For step-by-step Roman Urdu instructions and worked encrypt/decrypt examples, se
 ├── homophonic_substitution_cipher.py
 ├── CIPHER_GUIDE.txt
 ├── requirements.txt
+├── scripts/
+│   └── build_pages.py
+├── .github/
+│   └── workflows/
+│       └── pages.yml
 ├── tests/
 │   ├── __init__.py
+│   ├── ciphers.test.js
 │   └── test_app.py
 ├── .gitignore
 ├── templates/
@@ -31,7 +45,8 @@ For step-by-step Roman Urdu instructions and worked encrypt/decrypt examples, se
     ├── css/
     │   └── styles.css
     └── js/
-        └── app.js
+        ├── app.js
+        └── ciphers.js
 ```
 
 ## Run locally (Windows)
@@ -77,6 +92,12 @@ Run the built-in test suite from the project folder:
 py -m unittest discover -v
 ```
 
+The browser cipher port has its own tests (expected values come from the Python modules):
+
+```powershell
+node --test tests/ciphers.test.js
+```
+
 ## Cipher keys and notes
 
 | Cipher | Key format | Example |
@@ -89,6 +110,8 @@ py -m unittest discover -v
 
 Fractionated Morse, Nihilist, and Homophonic Substitution accept English letters and spaces and display their results in uppercase. A slash separates words in their ciphertext. Fractionated Morse adds a `~0`, `~1`, or `~2` suffix to each word to record Morse padding. The Nihilist square combines I and J, so decryption returns J as I. Running Key and Bazeries preserve case, punctuation, and spaces. The Bazeries implementation is a beginner-friendly group-reversal variant: key digits repeatedly determine the lengths of alphabet groups, each of which is reversed. The homophonic table assigns more two-digit symbols to common English letters; the numeric seed reconstructs the same table during decryption.
 
-## API
+## API (Flask only)
+
+The GitHub Pages site does not use this API; it runs the ciphers in the browser. When the app is served by Flask, the API is still available:
 
 `POST /api/cipher` accepts JSON with `action` (`encrypt` or `decrypt`), `algorithm` (`fractionated`, `running-key`, `nihilist`, `bazeries`, or `homophonic`), `text`, and `key`. It returns `{"result": "..."}` on success, or `{"error": "..."}` with HTTP 400 for invalid input.

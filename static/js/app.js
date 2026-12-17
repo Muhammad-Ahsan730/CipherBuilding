@@ -67,43 +67,29 @@ messageInput.addEventListener("input", () => {
     characterCount.textContent = `${count} ${count === 1 ? "character" : "characters"}`;
 });
 
-form.addEventListener("submit", async (event) => {
+form.addEventListener("submit", (event) => {
     event.preventDefault();
     hideMessages();
 
     const action = selectedAction();
-    const button = form.querySelector('button[type="submit"]');
-    button.disabled = true;
-    submitLabel.textContent = action === "encrypt" ? "Encrypting…" : "Decrypting…";
-
     try {
-        const response = await fetch("/api/cipher", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                action,
-                algorithm: algorithmSelect.value,
-                text: messageInput.value,
-                key: keyInput.value
-            })
-        });
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.error || "Something went wrong. Please try again.");
-        }
+        // Ciphers run in the browser (see ciphers.js), so the same page
+        // works on GitHub Pages, where there is no Flask server.
+        const result = window.CipherBuilding.runCipher(
+            action,
+            algorithmSelect.value,
+            messageInput.value,
+            keyInput.value
+        );
 
         resultTitle.textContent = action === "encrypt" ? "Message encrypted" : "Message decrypted";
         resultKicker.textContent = action === "encrypt" ? "YOUR CIPHERTEXT" : "YOUR PLAINTEXT";
-        resultText.textContent = data.result;
+        resultText.textContent = result;
         resultPanel.hidden = false;
         copyButton.textContent = "Copy result";
     } catch (error) {
-        errorMessage.textContent = error.message || "Could not reach the server. Check that Flask is running.";
+        errorMessage.textContent = error.message || "Something went wrong. Please try again.";
         errorMessage.hidden = false;
-    } finally {
-        button.disabled = false;
-        submitLabel.textContent = action === "encrypt" ? "Encrypt message" : "Decrypt message";
     }
 });
 

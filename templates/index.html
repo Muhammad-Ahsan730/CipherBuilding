@@ -9,16 +9,17 @@
       rel="stylesheet"
       href="{{ url_for('static', filename='css/styles.css') }}"
     />
+    <script src="{{ url_for('static', filename='js/ciphers.js') }}" defer></script>
     <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="/" aria-label="Cipher Building home">
+      <a class="brand" href="." aria-label="Cipher Building home">
         <span class="brand-mark" aria-hidden="true">C</span>
         <span>Cipher<span class="brand-light">Building</span></span>
       </a>
       <span class="topbar-note"
-        ><span class="status-dot"></span>Server-side Processing</span
+        ><span class="status-dot"></span>Client-side Processing</span
       >
     </header>
 
